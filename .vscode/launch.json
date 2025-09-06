@@ -1,0 +1,75 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run TGREC ml-100k",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/run_TGREC.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            },
+            "args": [
+                "-d", "ml-100k",
+                "--uniform",
+                "--bs", "600",
+                "--lr", "0.001",
+                "--n_degree", "30",
+                "--agg_method", "attn",
+                "--attn_mode", "prod",
+                "--gpu", "0",
+                "--n_head", "2",
+                "--n_layer", "2",
+                "--prefix", "Video_Games_bce",
+                "--node_dim", "32",
+                "--time_dim", "32",
+                "--drop_out", "0.3",
+                "--reg", "0.3",
+                "--negsampleeval", "1000"
+            ]
+        },
+        {
+            "name": "Evaluate TGREC ml-100k",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/evaluate_TGREC.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            },
+            "args": [
+                "-d", "ml-100k",
+                "--uniform",
+                "--bs", "600",
+                "--lr", "0.001",
+                "--n_degree", "30",
+                "--agg_method", "attn",
+                "--attn_mode", "prod",
+                "--n_head", "2",
+                "--n_layer", "2",
+                "--node_dim", "32",
+                "--time_dim", "32",
+                "--drop_out", "0.3",
+                "--negsampleeval", "1000",
+                "--model_path", "./saved_models/ml-100k/checkpoint.600_30_200_2_0.3_time_2_30_32_32_0.001.pth.tar"
+            ]
+        },
+        {
+            "name": "Common Debug",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${fileDirname}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+    ]
+}
